@@ -34,23 +34,23 @@ def ensure_model_file():
     os.replace(tmp, MODEL_PATH)
 
 DISEASE_INFO = {
-    "Bacterial Spot": ("Bacterium (Xanthomonas spp.). Small dark, water-soaked spots that may have yellow halos.",
+    "Bacterial spot": ("Bacterium (Xanthomonas spp.). Small dark, water-soaked spots that may have yellow halos.",
                        "Use disease-free seed and transplants, avoid overhead watering, apply copper-based sprays, rotate crops."),
-    "Early Blight": ("Fungus (Alternaria solani). Brown spots with concentric rings ('target' look), usually on older leaves first.",
+    "Early blight": ("Fungus (Alternaria solani). Brown spots with concentric rings ('target' look), usually on older leaves first.",
                      "Remove infected lower leaves, mulch, keep foliage dry, rotate crops, use a labelled fungicide if severe."),
-    "Late Blight": ("Oomycete (Phytophthora infestans). Large greasy grey-green patches that turn brown; spreads fast in cool, wet weather.",
+    "Late blight": ("Oomycete (Phytophthora infestans). Large greasy grey-green patches that turn brown; spreads fast in cool, wet weather.",
                     "Remove and destroy infected plants promptly, avoid wet foliage, use resistant varieties and protective fungicides."),
     "Leaf Mold": ("Fungus (Passalora fulva). Pale yellow spots on the upper surface with olive-green mould underneath.",
                   "Improve ventilation, lower humidity (especially in greenhouses), prune for airflow, remove affected leaves."),
-    "Septoria Leaf Spot": ("Fungus (Septoria lycopersici). Many small round spots with dark borders and grey centres.",
+    "Septoria leaf spot": ("Fungus (Septoria lycopersici). Many small round spots with dark borders and grey centres.",
                            "Remove infected leaves, avoid splashing water, stake plants, rotate crops, use fungicide if needed."),
     "Spider Mites": ("Pest (Tetranychus urticae). Fine yellow speckling, bronzing and webbing on leaves.",
                      "Spray leaves with water, use insecticidal soap or miticide, encourage predatory mites, avoid drought stress."),
     "Target Spot": ("Fungus (Corynespora cassiicola). Brown lesions with light centres and concentric rings.",
                     "Improve airflow, remove crop debris, avoid long leaf wetness, apply a labelled fungicide."),
-    "Tomato Yellow Leaf Curl Virus": ("Virus spread by whiteflies. Upward-curling, yellowing leaves and stunted growth.",
+    "Yellow Leaf Curl Virus": ("Virus spread by whiteflies. Upward-curling, yellowing leaves and stunted growth.",
                                       "Control whiteflies, use insect netting and resistant varieties, remove infected plants."),
-    "Tomato Mosaic Virus": ("Virus spread by contact, tools and seed. Light/dark green mottling and distorted leaves.",
+    "Mosaic Virus": ("Virus spread by contact, tools and seed. Light/dark green mottling and distorted leaves.",
                             "Remove infected plants, disinfect tools and hands, use certified seed and resistant varieties."),
     "Healthy": ("No disease symptoms detected.", "Keep up regular monitoring, balanced watering and fertilisation."),
 }
@@ -115,7 +115,8 @@ def main():
         st.write("**Top 3 predictions**")
         for i in order[:3]:
             st.progress(float(probs[i]), text=f"{names[i]}: {probs[i]*100:.1f}%")
-        about, manage = DISEASE_INFO.get(label, ("", ""))
+        info = {k.lower(): v for k, v in DISEASE_INFO.items()}
+        about, manage = info.get(label.lower(), ("", ""))
         if about:
             st.write(f"**About:** {about}")
             st.write(f"**Suggested management:** {manage}")
