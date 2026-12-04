@@ -18,17 +18,23 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 import plant_disease as pdl  # noqa: E402
 
 MODEL_DIR = os.path.join(ROOT, "model")
-MODEL_PATH = os.path.join(MODEL_DIR, "best_model.keras")
+def _model_parts():
+    return sorted(f for f in os.listdir(MODEL_DIR) if f.startswith("best_model.keras.part"))
+
+
+# The joined file is named after the parts' total size, so uploading a new model
+# (new parts) automatically creates a fresh joined file instead of reusing an old one.
+MODEL_PATH = os.path.join(
+    MODEL_DIR, f"best_model_{sum(os.path.getsize(os.path.join(MODEL_DIR, f)) for f in _model_parts())}.keras")
 
 
 def ensure_model_file():
     """The model is stored in GitHub as small parts (web upload limit); join them once."""
     if os.path.exists(MODEL_PATH):
         return
-    parts = sorted(f for f in os.listdir(MODEL_DIR) if f.startswith("best_model.keras.part"))
     tmp = MODEL_PATH + ".tmp"
     with open(tmp, "wb") as out:
-        for part in parts:
+        for part in _model_parts():
             with open(os.path.join(MODEL_DIR, part), "rb") as f:
                 out.write(f.read())
     os.replace(tmp, MODEL_PATH)
